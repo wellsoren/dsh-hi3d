@@ -69,15 +69,16 @@
 | 场景 | 当前行为 | 备注 |
 | --- | --- | --- |
 | 网页内置 `GPT-6 Astra` Agent | 不支持 | 未经官方 API/MCP 开放，不做逆向反代 |
-| 网页文生图模型 | 不支持 | 同上 |
+| 2D 文生图与编辑模型 | 已支持（实测同步） | `agent.hi3d.ai/mcp` 提供 `quote_image_generation` / `create_image_generation` |
 | 首次 OAuth 登录与同意页 | 需用户浏览器操作 | 不可自动化跳过验证码或授权确认 |
+| 真实 OAuth 授权与 `refresh_token` 续期 | 已验证（2026-12-23） | 访问令牌有效期约 1 小时，调用 `hi3d_refresh` 实测成功 |
 | 远程主机无浏览器 / 回调无法直达 | 支持 `/hi3d callback <URL|code>` | `state` 若存在必须通过 `timingSafeEqual` 校验 |
 | `openBrowser: true` 且无 `DISPLAY`/`WAYLAND_DISPLAY` | 安全跳过并返回原因 | 不会导致登录流程报错中断 |
 | 并发刷新同一 `refresh_token` | 进程内合流 + `modifyRecord` 串行 | 防止覆盖已轮换令牌 |
 | `access_token` 提前过期 | 自动用 `refresh_token` 续期 | 默认提前 120 秒 |
 | 上游返回 HTTP `401` | 最多强制刷新并重试 1 次 | 避免死循环 |
 | 上游 MCP 会话返回 HTTP `404` | 自动重新 `initialize` 并重试 1 次 | 保持长会话可用 |
-| 无真实账号的 `tools/list` / 3D 生成调用 | 尚未验证 | 待用户授权后实测确认 |
+| 真实扣费生成调用 | 尚未验证 | 仅实测了只读接口 `get_capabilities` / `get_balance` |
 | macOS / Windows 浏览器唤起 | 尚未验证 | 代码已实现分支，未在对应系统实机测试 |
 | 异常与工具输出中的凭据 | 自动脱敏为 `[redacted]` | 覆盖 Bearer/Basic/query/JSON 密钥字段 |
 

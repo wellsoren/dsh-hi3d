@@ -69,15 +69,16 @@ Configure under `config:` on the `dsh-hi3d` entry in `cordis.patch.yml`:
 | Case | Behavior | Notes |
 | --- | --- | --- |
 | Built-in `GPT-6 Astra` Agent | Unsupported | Not exposed via official API/MCP; no reverse proxying |
-| Web text-to-image models | Unsupported | Same as above |
+| 2D text-to-image & editing models | Supported (live-verified) | Exposed by `agent.hi3d.ai/mcp` via `quote_image_generation` / `create_image_generation` |
 | Initial OAuth login & consent | User completes in browser | Cannot bypass CAPTCHA or consent |
+| Live OAuth sign-in & `refresh_token` renewal | Verified (2026-12-23) | ~1h access token lifetime; live `hi3d_refresh` succeeded |
 | Remote host / unreachable loopback | `/hi3d callback <url|code>` | Validates `state` in constant time when present |
 | `openBrowser: true` on headless host | Skips cleanly with reason | Does not fail login |
 | Concurrent refresh of rotating token | Coalesced + `modifyRecord` lock | Prevents overwriting rotated refresh token |
 | Near-expiry access token | Auto-refreshes via `refresh_token` | Default skew: 120s |
 | Upstream HTTP `401` | Refreshes and retries once | Prevents infinite retry loop |
 | Upstream MCP HTTP `404` session loss | Re-initializes and retries once | Recovers long-lived sessions |
-| Real-account `tools/list` / generation | Not yet verified | Requires user's own account approval |
+| Credit-consuming generation calls | Not yet verified | Only read-only `get_capabilities` / `get_balance` live-tested |
 | macOS / Windows browser launching | Not yet verified | Implemented, not live-tested on those OSes |
 | Secrets in errors and outputs | Redacted to `[redacted]` | Covers Bearer/Basic/query/JSON secret fields |
 

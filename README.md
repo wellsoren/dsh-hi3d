@@ -95,10 +95,11 @@ dsh --profile web --dump-config >/dev/null && echo "config OK"
 
 ## 边界和限制
 
-- **不接入网页内置聊天模型与文生图模型**：`hi3d.ai` 的 `GPT-6 Astra` Agent 及网页端文生图模型未通过官方 API/MCP 开放；本插件不反代任何网页私有接口。
+- **不接入网页内置聊天模型**：`hi3d.ai` 的 `GPT-6 Astra` Agent 未通过官方 API/MCP 开放；本插件不反代任何网页私有接口。
+- **2D 生图已通过官方 MCP 实测可用**：授权 `agent.hi3d.ai/mcp` 后，实测返回 `quote_image_generation` / `create_image_generation` 工具（支持 `Nano-Banana 2`、`Nano-Banana-Pro`、`Seedream v5.5`、`GPT Image 2.6 Flare`、`GPT Image 2.6 Sunburst`）。
 - **不跳过首次人工授权**：OAuth 首次登录与同意页仍需你本人在浏览器中完成；插件只负责之后的自动续期。
 - **仅接入 MCP 协议工具**：若某个能力仅存在于网页工作台而未出现在 `agent.hi3d.ai/mcp` 或 `mcp.hitem3d.ai/mcp` 的 `tools/list` 中，则不会自动出现。
-- **尚未验证项目**：真实账号在浏览器点击授权换取 token、`refresh_token` 实际轮换周期、`agent.hi3d.ai/mcp` 授权后返回的具体工具清单与真实扣费生成调用均需你本人登录后实测。
+- **尚未验证项目**：真实扣费生成调用、长期 `refresh_token` 过期周期、macOS / Windows 平台浏览器自动拉起尚未实测。
 - **逃生口**：若某个新工具未能自动注册，可直接用 `hi3d_call` 按原始工具名调用；也可在 `cordis.patch.yml` 中按需调整 `enablePlatformMcp` 或 `autoConnect`。
 
 完整边界表、配置项与内部机制见 [Instructions.md](./Instructions.md)（英文：[Instructions.en.md](./Instructions.en.md)）。

@@ -95,10 +95,11 @@ Run `/hi3d logout` to revoke and remove `dsh-hi3d/oauth`, then remove `dsh-hi3d`
 
 ## Boundaries and Limitations
 
-- **Does not proxy web-only chat or image-generation models**: The built-in `GPT-6 Astra` agent and web text-to-image models are not exposed via official API/MCP; this plugin never reverse-engineers private web endpoints.
+- **Does not proxy the web-only chat model**: The built-in `GPT-6 Astra` agent is not exposed via official API/MCP; this plugin never reverse-engineers private web endpoints.
+- **2D image generation is available via official MCP**: After authenticating to `agent.hi3d.ai/mcp`, `quote_image_generation` / `create_image_generation` are live-synced (supporting `Nano-Banana 2`, `Nano-Banana-Pro`, `Seedream v5.5`, `GPT Image 2.6 Flare`, and `GPT Image 2.6 Sunburst`).
 - **Cannot skip initial user consent**: First-time sign-in and OAuth approval must be completed by you in a browser; automatic renewal handles subsequent requests.
 - **MCP tools only**: Features absent from `tools/list` on `agent.hi3d.ai/mcp` or `mcp.hitem3d.ai/mcp` are not exposed.
-- **Not yet verified end-to-end with a real account**: Interactive browser consent token exchange, server-side `refresh_token` rotation interval, exact post-auth `tools/list` payload from `agent.hi3d.ai/mcp`, and credit-consuming 3D generation calls remain unverified.
+- **Not yet verified**: Credit-consuming generation calls, long-term `refresh_token` expiration lifetime, and macOS / Windows browser auto-launching.
 - **Escape hatch**: Use `hi3d_call` to invoke any raw upstream tool name directly, or set `enablePlatformMcp: false` / `autoConnect: false` in config.
 
 See [Instructions.en.md](./Instructions.en.md) (中文：[Instructions.md](./Instructions.md)) for the full boundary table, configuration reference, and architecture details.

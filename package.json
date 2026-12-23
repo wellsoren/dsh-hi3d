@@ -1,6 +1,6 @@
 {
   "name": "dsh-hi3d",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Connect Hi3D to DeepSeek Harness via OAuth 2.0 (PKCE + DCR + automatic refresh) with a sidebar dashboard panel for auth status, points, tools, capabilities, quotes, and MCP tasks",
   "type": "module",
   "main": "./index.js",

@@ -2,7 +2,7 @@
 
 **Connect Hi3D 3D generation MCP tools to DeepSeek Harness via OAuth 2.0 (PKCE, Dynamic Client Registration, and automatic token refresh).**
 
-> Version: `0.2.0` ｜ Verified platform: Linux x64 (Node.js `v24.22.3`, DSH `0.3.0-rc.4`) ｜ macOS / Windows not yet verified
+> Version: `0.2.1` ｜ Verified platform: Linux x64 (Node.js `v24.22.3`, DSH `0.3.0-rc.4`) ｜ macOS / Windows not yet verified
 
 ---
 

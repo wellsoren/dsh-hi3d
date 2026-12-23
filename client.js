@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react')
     const h = React.createElement
-    const { useState, useEffect, useMemo, useCallback } = React
+    const { useState, useEffect, useMemo, useCallback, useRef } = React
 
     const NS = 'dsh-hi3d'
     const PANEL_ID = 'dsh-hi3d'
@@ -70,6 +70,8 @@ window.__ModuleLoader__.load({
       'action.confirmLogout': '确认退出',
       'action.copy': '复制',
       'action.copied': '已复制',
+      'action.copyFailed': '复制失败',
+      'notice.copyFailed': '复制失败，请手动选中文本复制。',
       'action.open': '打开',
       'action.quote': '免费报价试算',
       'action.queryTask': '查询任务',
@@ -179,6 +181,8 @@ window.__ModuleLoader__.load({
       'action.confirmLogout': 'Confirm sign out',
       'action.copy': 'Copy',
       'action.copied': 'Copied',
+      'action.copyFailed': 'Failed',
+      'notice.copyFailed': 'Copy failed; please select and copy manually.',
       'action.open': 'Open',
       'action.quote': 'Get free quote',
       'action.queryTask': 'Query task',
@@ -385,6 +389,48 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function fallbackExecCopy(text) {
+      if (typeof document === 'undefined' || !document.body || typeof document.execCommand !== 'function') {
+        return false
+      }
+      const active = document.activeElement
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('aria-hidden', 'true')
+      ta.style.position = 'fixed'
+      ta.style.top = '-9999px'
+      ta.style.left = '-9999px'
+      ta.style.opacity = '0'
+      ta.style.pointerEvents = 'none'
+      document.body.appendChild(ta)
+      try {
+        ta.focus({ preventScroll: true })
+        ta.select()
+        if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, text.length)
+        return document.execCommand('copy') === true
+      } catch {
+        return false
+      } finally {
+        ta.remove()
+        if (active && typeof active.focus === 'function') {
+          try { active.focus({ preventScroll: true }) } catch {}
+        }
+      }
+    }
+
+    async function writeClipboard(text) {
+      const isSecure = typeof window === 'undefined' ? true : Boolean(window.isSecureContext)
+      if (isSecure && typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text)
+          return true
+        } catch {
+          // Fall back to execCommand when Clipboard API rejects (e.g. permission denied)
+        }
+      }
+      return fallbackExecCopy(text)
+    }
+
     function classifyTool(tool) {
       if (tool.source === 'platform') return 'platform'
       const raw = String(tool.rawName || '')
@@ -456,6 +502,12 @@ window.__ModuleLoader__.load({
         const [callbackInput, setCallbackInput] = useState('')
         const [confirmLogout, setConfirmLogout] = useState(false)
         const [copiedId, setCopiedId] = useState('')
+        const [copyFailedId, setCopyFailedId] = useState('')
+        const copyTimerRef = useRef(null)
+
+        useEffect(() => () => {
+          if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+        }, [])
 
         // Tools filter
         const [toolCat, setToolCat] = useState('all')
@@ -512,12 +564,26 @@ window.__ModuleLoader__.load({
         }, [loadAll])
 
         const copyText = useCallback(async (id, text) => {
-          try {
-            await navigator.clipboard.writeText(text)
+          if (copyTimerRef.current) {
+            clearTimeout(copyTimerRef.current)
+            copyTimerRef.current = null
+          }
+          const ok = await writeClipboard(text)
+          if (ok) {
+            setCopyFailedId('')
             setCopiedId(id)
-            setTimeout(() => setCopiedId(prev => (prev === id ? '' : prev)), 1800)
-          } catch {
-            setError('Clipboard unavailable; please copy manually.')
+            copyTimerRef.current = setTimeout(() => {
+              setCopiedId(prev => (prev === id ? '' : prev))
+              copyTimerRef.current = null
+            }, 1800)
+          } else {
+            setCopiedId('')
+            setCopyFailedId(id)
+            setError(t('notice.copyFailed'))
+            copyTimerRef.current = setTimeout(() => {
+              setCopyFailedId(prev => (prev === id ? '' : prev))
+              copyTimerRef.current = null
+            }, 2500)
           }
         }, [])
 
@@ -777,7 +843,7 @@ window.__ModuleLoader__.load({
                 pendingAuthUrl && h('div', { className: 'h3d-row' },
                   h('a', { href: pendingAuthUrl, target: '_blank', rel: 'noreferrer', className: 'h3d-btn h3d-btn-primary' }, t('action.open')),
                   h('button', { type: 'button', className: 'h3d-btn', onClick: () => void copyText('authUrl', pendingAuthUrl) },
-                    copiedId === 'authUrl' ? t('action.copied') : t('action.copy'),
+                    copiedId === 'authUrl' ? t('action.copied') : (copyFailedId === 'authUrl' ? t('action.copyFailed') : t('action.copy')),
                   ),
                 ),
                 h('span', null, t('auth.callbackHint')),
@@ -859,9 +925,9 @@ window.__ModuleLoader__.load({
                       type: 'button',
                       className: 'h3d-btn',
                       onClick: () => void copyText(tpl.id, text),
-                    }, copiedId === tpl.id ? t('action.copied') : t('action.copy')),
+                    }, copiedId === tpl.id ? t('action.copied') : (copyFailedId === tpl.id ? t('action.copyFailed') : t('action.copy'))),
                   ),
-                  h('span', { className: 'h3d-tool-desc' }, text),
+                  h('span', { style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary,#6b7280)', whiteSpace: 'pre-wrap', userSelect: 'text' } }, text),
                 )
               }),
             ),

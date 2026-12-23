@@ -2,7 +2,7 @@
 
 **通过 OAuth 2.0（PKCE + 动态注册 + 自动续期）把 Hi3D 3D 生成 MCP 接入 DeepSeek Harness。**
 
-> 当前版本：`0.2.0` ｜ 已验证平台：Linux x64（Node.js `v24.22.3`、DSH `0.3.0-rc.4`）｜ macOS / Windows 尚未验证
+> 当前版本：`0.2.1` ｜ 已验证平台：Linux x64（Node.js `v24.22.3`、DSH `0.3.0-rc.4`）｜ macOS / Windows 尚未验证
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Connect Hi3D 3D generation MCP tools to DeepSeek Harness via OAuth 2.0 (PKCE, Dynamic Client Registration, and automatic token refresh).**
 
-> Version: `0.1.0` ｜ Verified platform: Linux x64 (Node.js `v24.22.3`, DSH `0.3.0-rc.4`) ｜ macOS / Windows not yet verified
+> Version: `0.2.0` ｜ Verified platform: Linux x64 (Node.js `v24.22.3`, DSH `0.3.0-rc.4`) ｜ macOS / Windows not yet verified
 
 ---
 
@@ -20,6 +20,7 @@ Key capabilities:
 3. **Loopback auto-callback + remote paste fallback**: Completes automatically when the browser runs on the same host, or accepts `/hi3d callback <url-or-code>` for remote hosts.
 4. **Zero-dependency Streamable HTTP MCP client**: Handles JSON and SSE responses, `Mcp-Session-Id`, paginated `tools/list`, `404` session recovery, and one-shot `401` refresh retries.
 5. **Optional Platform API AK/SK channel**: Automatically registers `hi3d_api_*` tools when `HI3D_ACCESS_KEY` and `HI3D_SECRET_KEY` are configured (covering Platform-only capabilities such as texturing and embroidery).
+6. **Sidebar dashboard panel**: Adds a **Hi3D** entry (with a trailing points/status badge) to inspect auth state, credits, free quote estimates, tools & model capabilities, and recent MCP tasks.
 
 ---
 
@@ -62,6 +63,12 @@ dsh --profile web --dump-config >/dev/null && echo "config OK"
 ```
 
 ### Daily Usage
+
+Open **Hi3D** in the left sidebar for the visual dashboard:
+- **Overview & Auth**: View login state, scopes, token expiry, start OAuth, paste remote callbacks, force refresh, sync tools, sign out, copy prompt templates, and jump to official pages.
+- **Points & Quote**: View credit balance, fixed post-processing prices, and a read-only **free quote estimator** (never invokes charging `create_*` endpoints).
+- **Tools & Models**: Filter/search synced tools and inspect the 2D/3D model catalog, tier mappings, and size limits.
+- **Assets & Tasks**: Browse recent MCP tasks, look up any `task_id`, refresh download links for free, and jump to the web asset library.
 
 Use the `/hi3d` slash command in chat:
 

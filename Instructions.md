@@ -36,6 +36,15 @@
 - 工具注册：对远端 `inputSchema` 执行安全清洗（移除不受支持关键字、处理 `anyOf`/`type` 的 `null` 联合、剔除悬空 `required` 字段）；工具名按 `[A-Za-z0-9_-]{1,64}` 归一化并在有损或超长时附加 SHA-256 前 12 位哈希。
 - 输出契约：严格遵循 DSH `0.3.0-rc.4` 的 `ToolOutputDefinition`（含 `schema` 与 `render`）。
 
+### 1.4 侧边栏面板与同源 API（v0.2.0）
+
+- `client.js` 为零构建脚本，通过 `window.__ModuleLoader__.load` 加载，注册三个插槽：
+  - `sidebar.panellist`（`id: 'dsh-hi3d'`）：左侧栏入口图标与标签。
+  - `sidebar.panellist.trailing`（`id: 'dsh-hi3d'`）：不可交互的积分简写徽章 / 登录状态圆点。
+  - `main`（`key: 'dsh-hi3d'`）：独立主视图仪表盘（4 个 Tab）。
+- `lib/routes.js` 通过 `ctx.connection.fetch.register()` 挂载 `/api/dsh-hi3d/*` 同源接口（`overview`、`status`、`balance`、`capabilities`、`tasks`、`task`、`quote`、`login`、`callback`、`cancel`、`refresh`、`sync`、`logout`）。
+- 安全不变量：所有 OAuth token / `refresh_token` / AK+SK 始终留在 Host 进程；`/api/dsh-hi3d/quote` 仅白名单放行 6 个免费 `quote_*` 工具，严禁通过 HTTP 暴露 `create_*` 扣费接口；前端对外链与缩略图均做 `http:` / `https:` 协议白名单校验。
+
 ## 2. 配置项
 
 在 `cordis.patch.yml` 的 `dsh-hi3d` 行下通过 `config:` 传入：
@@ -123,11 +132,14 @@ dsh-hi3d/
 │   ├── oauth.js              # RFC 9728/8414 发现、DCR、PKCE、回调服务、换票/刷新/吊销
 │   ├── mcp.js                # 零依赖 Streamable HTTP MCP 客户端（JSON/SSE/重试）
 │   ├── store.js              # ctx.credentials 适配器（modifyRecord 串行读写）
+│   ├── routes.js             # /api/dsh-hi3d/* 同源 API 路由（只读查询与授权生命周期）
 │   └── session.js            # Hi3dManager 状态机与动态工具生命周期
+├── client.js                 # 零构建侧边栏入口、角标与主仪表盘面板
 ├── test/
 │   ├── oauth.test.mjs
 │   ├── mcp.test.mjs
 │   ├── schema-and-store.test.mjs
+│   ├── routes.test.mjs
 │   └── plugin.test.mjs
 ├── locale/
 │   ├── zh.json

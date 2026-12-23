@@ -36,6 +36,15 @@ This document is for maintainers and advanced users. It covers internal mechanis
 - Sanitizes remote `inputSchema` (strips unsupported keywords, resolves simple `null` unions, drops dangling `required` keys) and normalizes tool names to `[A-Za-z0-9_-]{1,64}` with a deterministic SHA-256 suffix when truncated or lossy.
 - Declares DSH `0.3.0-rc.4` mandatory `ToolOutputDefinition` (`schema` + `render`) on every registered tool.
 
+### 1.4 Sidebar Panel & Same-Origin API (v0.2.0)
+
+- `client.js` is a zero-build script loaded via `window.__ModuleLoader__.load`, registering three slots:
+  - `sidebar.panellist` (`id: 'dsh-hi3d'`): sidebar icon and label.
+  - `sidebar.panellist.trailing` (`id: 'dsh-hi3d'`): non-interactive points badge / status dot.
+  - `main` (`key: 'dsh-hi3d'`): full-page dashboard with 4 tabs.
+- `lib/routes.js` mounts `/api/dsh-hi3d/*` via `ctx.connection.fetch.register()` (`overview`, `status`, `balance`, `capabilities`, `tasks`, `task`, `quote`, `login`, `callback`, `cancel`, `refresh`, `sync`, `logout`).
+- Security invariants: OAuth tokens and AK/SK never leave the Host process; `/api/dsh-hi3d/quote` allowlists only the 6 free `quote_*` tools and never exposes charging `create_*` tools; client links and thumbnails enforce `http:` / `https:` URLs only.
+
 ## 2. Configuration
 
 Configure under `config:` on the `dsh-hi3d` entry in `cordis.patch.yml`:
@@ -123,11 +132,14 @@ dsh-hi3d/
 │   ├── oauth.js              # RFC 9728/8414 discovery, DCR, PKCE, callback server, tokens
 │   ├── mcp.js                # Zero-dependency Streamable HTTP MCP client
 │   ├── store.js              # ctx.credentials adapter (serialized modifyRecord)
+│   ├── routes.js             # /api/dsh-hi3d/* same-origin API routes
 │   └── session.js            # Hi3dManager state machine and dynamic tool lifecycle
+├── client.js                 # Zero-build sidebar entry, trailing badge, and dashboard panel
 ├── test/
 │   ├── oauth.test.mjs
 │   ├── mcp.test.mjs
 │   ├── schema-and-store.test.mjs
+│   ├── routes.test.mjs
 │   └── plugin.test.mjs
 ├── locale/
 │   ├── zh.json

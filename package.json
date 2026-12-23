@@ -1,11 +1,12 @@
 {
   "name": "dsh-hi3d",
-  "version": "0.1.0",
-  "description": "Connect Hi3D to DeepSeek Harness via OAuth 2.0 (PKCE + DCR + automatic refresh) for personal credits MCP and optional Platform API key MCP",
+  "version": "0.2.0",
+  "description": "Connect Hi3D to DeepSeek Harness via OAuth 2.0 (PKCE + DCR + automatic refresh) with a sidebar dashboard panel for auth status, points, tools, capabilities, quotes, and MCP tasks",
   "type": "module",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
@@ -13,6 +14,7 @@
   "icon": "icon.svg",
   "files": [
     "index.js",
+    "client.js",
     "lib",
     "cordis.patch.yml",
     "locale/*.json",
@@ -26,6 +28,15 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "entry": "./client.js",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
     }
   },
   "engines": {
@@ -44,7 +55,8 @@
     "3d",
     "mcp",
     "oauth",
-    "pkce"
+    "pkce",
+    "panel"
   ],
   "repository": {
     "type": "git",

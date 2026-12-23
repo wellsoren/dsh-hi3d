@@ -14,6 +14,7 @@
  */
 import { normalizeConfig } from './lib/config.js'
 import { redactText } from './lib/redact.js'
+import { createHi3dRoutes } from './lib/routes.js'
 import { extractMcpText } from './lib/schema.js'
 import { createHi3dManager } from './lib/session.js'
 
@@ -363,6 +364,21 @@ export function apply(ctx, rawConfig = {}) {
         }
       },
     })
+  })
+
+  // 3b. Register authenticated same-origin HTTP routes for the sidebar dashboard panel
+  ctx.inject(['connection'], (connCtx) => {
+    const routes = createHi3dRoutes({ manager, logger })
+    const disposers = []
+    for (const route of routes) {
+      disposers.push(connCtx.connection.fetch.register(route))
+    }
+    connCtx.effect(() => () => {
+      for (const dispose of disposers) {
+        void Promise.resolve(dispose?.()).catch(() => {})
+      }
+    }, 'dsh-hi3d: api routes')
+    logger.debug?.(`dsh-hi3d: registered ${routes.length} dashboard API routes`)
   })
 
   // 4. Optional startup auto-connect when saved grant or Platform AK/SK exists

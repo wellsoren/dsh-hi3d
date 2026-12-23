@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hi3D Connect",
+    "description": "Connect Hi3D personal-credits MCP with OAuth 2.0 (PKCE, dynamic client registration, automatic token refresh) and optional Platform API key MCP 3D tools."
+  }
+}

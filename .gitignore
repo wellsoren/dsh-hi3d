@@ -1,0 +1,7 @@
+node_modules/
+test/
+*.log
+*.tmp
+.DS_Store
+.env
+.credentials.yaml

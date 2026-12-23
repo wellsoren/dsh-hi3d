@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hi3D 接入",
+    "description": "通过 OAuth 2.0（PKCE + 动态注册 + 自动续期）连接 Hi3D 个人积分 MCP，并可选接入开发者平台 AK/SK MCP 的 3D 工具。"
+  }
+}

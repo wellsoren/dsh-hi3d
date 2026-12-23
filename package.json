@@ -1,0 +1,60 @@
+{
+  "name": "dsh-hi3d",
+  "version": "0.1.0",
+  "description": "Connect Hi3D to DeepSeek Harness via OAuth 2.0 (PKCE + DCR + automatic refresh) for personal credits MCP and optional Platform API key MCP",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "icon.svg",
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "Instructions.md",
+    "Instructions.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.4.0",
+    "node": ">=22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "hi3d",
+    "hitem3d",
+    "3d",
+    "mcp",
+    "oauth",
+    "pkce"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wellsoren/dsh-hi3d.git"
+  },
+  "homepage": "https://github.com/wellsoren/dsh-hi3d#readme",
+  "bugs": {
+    "url": "https://github.com/wellsoren/dsh-hi3d/issues"
+  },
+  "author": "wellsoren",
+  "license": "MIT",
+  "private": true
+}

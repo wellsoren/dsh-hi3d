@@ -1,0 +1,8 @@
+# dsh-hi3d bundle patch.
+#
+# Inserts one host row that registers Hi3D OAuth authorization flow,
+# credential-backed token refresh, slash commands (/hi3d), management tools,
+# and dynamically discovered Hi3D MCP 3D tools.
+- insert:
+    - id: dsh-hi3d
+      name: dsh-hi3d
